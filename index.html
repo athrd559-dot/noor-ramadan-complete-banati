@@ -17,6 +17,7 @@ const API='https://script.google.com/macros/s/AKfycbwZcSVTDyOlcnUbUrZVpuPfVuCaOe
 let deviceId=localStorage.getItem('noorDevice');
 if(!deviceId){deviceId=crypto.randomUUID();localStorage.setItem('noorDevice',deviceId);}
 const $=id=>document.getElementById(id);
+if(navigator.serviceWorker&&location.protocol==='https:')navigator.serviceWorker.register('sw-notif.js').catch(()=>{});
 async function api(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)});if(!r.ok)throw new Error('http');return r.json();}
 async function req(){$('msg').textContent='';let r;try{r=await api({action:'requestOtp',email:$('email').value});
  if(r.ok){$('step1').hidden=true;$('step2').hidden=false;$('msg').style.color='#8e3a63';
